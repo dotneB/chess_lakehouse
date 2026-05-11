@@ -1,5 +1,5 @@
 openings_dataset_version: "2026-01-05"
-chess_ext_version: "0.6.0"
+chess_ext_version: "0.6.2"
 
 # lumbrasgigabase last scan: 2026-03-03
 sources:
@@ -40,44 +40,47 @@ sources:
   lumbras_online_2026_03:
     mega: "51wTyRDZ#Pf7kJDsua795R7SUD6M9FjkdsAh82kgIaSE5kvsV1Iw"
     category: "Online"
+  lumbras_online_2026_04:
+    mega: "8wZGRZ4I#pZa84uBIInJ4gYfUYWB4gZ5RpOalreCOP2kbr2ngWkc"
+    category: "Online"
 
   # OTB datasets
   # lumbras_otb_nodate:
   #   mega: "ZpYgmA6Q#w3Edrxrh65XhDzFVYzvVjM8perZ-4viAw-QXLJF_Zjc"
   #   category: "OTB"
   lumbras_otb_0001_1899:
-    mega: "99oQERJK#g65C4ljKy2UpQsVwF0Dz4641oCcpIBmDbVRMde6U2u0"
+    mega: "NgoBVB6K#BzU6SejaiCy2Eb__KWBin0jqmPcolegrr5eabXx9Qsk"
     category: "OTB"
   lumbras_otb_1900_1949:
-    mega: "spo1jSRZ#X9mtcqQhQIRayEDFcUBzeMLydNGASUf_UMXRYXPs1vM"
+    mega: "gwggBTwR#cuiCSH_Yv0ynQ-iAW8r05WQRy5HbiV-NmVLmUOrVQAk"
     category: "OTB"
   lumbras_otb_1950_1969:
-    mega: "5sY2xKwI#hQIMDGbZVR8rSpmUVl2NdaCYNcDhGeIWvb4s9BczYyg"
+    mega: "A1ZRHKoL#ef-6L8swirkfSBYKHIrw1AtUl-xkT-qpHLPX5vxGDjk"
     category: "OTB"
   lumbras_otb_1970_1989:
-    mega: "Bl5mXRBK#AP3Ut8984zPw8Kjt37j2UY6yGiE4zNAb_yd69iFs-fA"
+    mega: "80Z21RQK#h5vAaZ3qG3Y8Z9v_uU1Bgoc3XC5OgkGyG2TU-zjmLr4"
     category: "OTB"
   lumbras_otb_1990_1999:
-    mega: "dpRjWTYC#u5owPIrbxle15kTSfWQaHR-_cu6hEQNfhQyOvgRDd1Q"
+    mega: "VtgkVRzZ#xDqbmKjfl5icG5iNhIN-xPAu1xRpoNNwdo8U-dnr4HQ"
     category: "OTB"
   lumbras_otb_2000_2004:
-    mega: "I5ABlDKb#Hnntizohw8k3yWWLgN9dNyDXiVJSAEssD8qPYeG5tmw"
+    mega: "poAWwDoZ#c44PDYfIxtgMRbfjYCjlqFF19YecHle9LabZQeaevGs"
     category: "OTB"
   lumbras_otb_2005_2009:
-    mega: "ptJ1VZCb#Cu8VbkM6Fej-qJzq947qyDkT8QVvi_ZCRRgD6V0mb3s"
+    mega: "0lJX0KoI#HsMbflNyrlK8e1M47vGdG4XIs-qDsTUMuxqK24Vk5Lg"
     category: "OTB"
   lumbras_otb_2010_2014:
-    mega: "looGTTgK#hh7G8H-etJnY-3ImHWJD6_lVa38mbTnt20VTtxASzUs"
+    mega: "l9hjmYqQ#VHu7zIH7NY-pNUGf4OUVh0DDLf5KStVSxd4ReKA5W0g"
     category: "OTB"
   lumbras_otb_2015_2019:
-    mega: "Aw4VFDBS#tj--GMR1YMU-ayu67LmunymCXXDOS1tt9qxhmnbGYL4"
+    mega: "BwIRlBiR#BJH5HyiBctnrtWNzRsxGa5FRyyeREPyh2518Rr8PJjg"
     category: "OTB"
   lumbras_otb_2020_2024:
-    mega: "pxhGQKxA#14FxsF7xTW-LMouLSySTrMrCemyupQq5X-vSSOxeDkQ"
+    mega: "N5ZVVCCb#-dHVmEquPVyyQ-t3K5Rp7noto9pSwAJq3_rX9G1JIBg"
     category: "OTB"
   lumbras_otb_2025:
-    mega: "Ulo0HCSb#wb6hi1p2YUH1BtXOj8aUOrTVQbQzcdgNQgeh8kSX31M"
+    mega: "ooB2XQQI#ZS1y6T-595-WPCoc7ms0RYsPTwsZZYqw8ayax_a68CI"
     category: "OTB"
   lumbras_otb_2026_partial:
-    mega: "spYwDSDA#hbSXrRR9Zwd98Tt-_HKF99SC28sWidrqw50goLIvPw0"
+    mega: "U4RnGBqJ#aILI0yjlXoIIzeabyqP7wcS1K2SzJRf6Y9o2THsCV9A"
     category: "OTB"
