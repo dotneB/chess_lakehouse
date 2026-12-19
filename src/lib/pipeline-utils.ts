@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -15,7 +16,44 @@ function isTruthyEnvValue(v: string | undefined): boolean {
   }
 }
 
+let duckdbCliVersionChecked = false;
+
+function assertDuckdbCliVersion(): void {
+  if (duckdbCliVersionChecked) return;
+  duckdbCliVersionChecked = true;
+
+  let expected: string | undefined;
+  try {
+    const raw = readFileSync("params.yaml", "utf8");
+    expected = raw
+      .match(/^\s*duckdb_cli_version\s*:\s*['"]?([^'"\n#]+)['"]?/m)?.[1]
+      ?.trim();
+  } catch {
+    return;
+  }
+  if (!expected) return;
+
+  let actual: string;
+  try {
+    const out = execFileSync("duckdb", ["--version"], { encoding: "utf8" });
+    const m = out.match(/v?(\d+\.\d+\.\d+)/);
+    if (!m) throw new Error("no version found in `duckdb --version` output");
+    actual = m[1];
+  } catch {
+    throw new Error(
+      `failed to determine duckdb CLI version (params.yaml pins duckdb_cli_version ${expected}). Is duckdb ${expected} on PATH?`,
+    );
+  }
+  if (actual !== expected) {
+    throw new Error(
+      `duckdb CLI version mismatch: params.yaml pins ${expected}, found ${actual} on PATH. ` +
+        `The chess extension ABI requires an exact DuckDB version match - install duckdb ${expected}.`,
+    );
+  }
+}
+
 export function duckdbCliArgs(extra?: string[]): string[] {
+  assertDuckdbCliVersion();
   // Configure the DuckDB CLI invocation via env vars.
   // Also auto-enable unsigned extensions when params.yaml uses a local chess extension.
   // - DUCKDB_UNSIGNED=1 enables loading unsigned extensions (adds -unsigned).

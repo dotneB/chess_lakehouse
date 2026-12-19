@@ -28,6 +28,7 @@ stages:
       cmd: bun run src/read-pgn.ts --key ${key} --inDir data/pgn/${key} --outDir data/duckdb-raw/${key}
       params:
         - chess_ext_version
+        - duckdb_cli_version
       deps:
         - src/read-pgn.ts
         - src/lib/pipeline-utils.ts
@@ -41,6 +42,7 @@ stages:
       cmd: bun run src/find-openings.ts --key ${key} --inDir data/duckdb-raw/${key} --outDir data/duckdb-enriched/${key} --openingsDb data/openings.duckdb --dataSource LumbrasGigabase_${item.category}
       params:
         - chess_ext_version
+        - duckdb_cli_version
       deps:
         - src/find-openings.ts
         - src/lib/pipeline-utils.ts
@@ -53,6 +55,7 @@ stages:
     cmd: bun run src/export-to-parquet.ts --inDir data/duckdb-enriched --outDir data/parquet/exported --outDb data/parquet/combined.duckdb
     params:
       - chess_ext_version
+      - duckdb_cli_version
     deps:
       - src/export-to-parquet.ts
       - src/lib/pipeline-utils.ts
