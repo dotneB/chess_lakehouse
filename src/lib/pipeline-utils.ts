@@ -36,9 +36,11 @@ function assertDuckdbCliVersion(): void {
   let actual: string;
   try {
     const out = execFileSync("duckdb", ["--version"], { encoding: "utf8" });
-    const m = out.match(/v?(\d+\.\d+\.\d+)/);
-    if (!m) throw new Error("no version found in `duckdb --version` output");
-    actual = m[1];
+    const version = out.match(/v?(\d+\.\d+\.\d+)/)?.[1];
+    if (!version) {
+      throw new Error("no version found in `duckdb --version` output");
+    }
+    actual = version;
   } catch {
     throw new Error(
       `failed to determine duckdb CLI version (params.yaml pins duckdb_cli_version ${expected}). Is duckdb ${expected} on PATH?`,

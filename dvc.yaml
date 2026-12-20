@@ -1,8 +1,8 @@
 stages:
   openings_db:
-    cmd: duckdb data/openings.duckdb -c "CREATE TABLE IF NOT EXISTS openings AS SELECT * FROM 'hf://datasets/Lichess/chess-openings/**/*.parquet';"
+    cmd: duckdb data/openings.duckdb -c "DROP TABLE IF EXISTS openings; CREATE TABLE openings AS SELECT * FROM 'hf://datasets/Lichess/chess-openings/**/*.parquet';"
     params:
-        - openings_dataset_version
+      - openings_dataset_version
     outs:
       - data/openings.duckdb
 

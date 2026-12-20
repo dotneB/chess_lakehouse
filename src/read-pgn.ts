@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { $ } from "bun";
@@ -42,9 +42,14 @@ async function readOnePgn(params: {
   const stem = outputStemFromRelativePath(params.inDir, params.pgnPath, ".pgn");
   const outDb = join(params.outDir, `${stem}.duckdb`);
 
+  // DVC-friendly behavior: always rebuild the output file from scratch so
+  // reruns cannot silently keep stale rows (CREATE TABLE below would
+  // otherwise no-op against a pre-existing games table).
+  rmSync(outDb, { force: true });
+
   const sql = [
     "LOAD chess;",
-    "CREATE TABLE IF NOT EXISTS games AS",
+    "CREATE TABLE games AS",
     "SELECT *, chess_moves_normalize(movetext) AS clean_movetext, chess_timecontrol_normalize(timecontrol) AS clean_timecontrol,",
     `FROM read_pgn('${sqlStringLiteral(params.pgnPath)}');`,
   ].join("\n");
