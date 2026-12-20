@@ -1,8 +1,8 @@
 openings_dataset_version: "2026-01-05"
-chess_ext_version: "0.6.2"
+chess_ext_version: "0.7.0"
 # Must exactly match the DuckDB version chess_ext_version was built for
 # (loadable-extension ABI is exact-version). Enforced by src/lib/pipeline-utils.ts.
-duckdb_cli_version: "1.5.2"
+duckdb_cli_version: "2.0.1"
 
 # lumbrasgigabase last scan: 2026-03-03
 sources:
